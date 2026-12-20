@@ -57,6 +57,15 @@ about 9.3 km² around Al Quoz (25.13 N, 55.23 E).
 10. **Sensitivity.** Because 2025 has twice as many scenes, the 2025 composite was rebuilt
     from Landsat 8 alone: 93.6% of cells get the same hot/not-hot answer (LST r = 0.975).
 
+## What the map covers, and what it does not
+
+| ✅ Covers | ❌ Does not cover |
+|---|---|
+| Urban Dubai from the Jebel Ali edge to Deira (~36 × 34 km box), plus some desert edge | The rest of the emirate |
+| Summer (1 June to 30 September) of 2019 and of 2025 | Other seasons or years (no trend between them) |
+| **Ground surface** temperature at about **10:45 am** | Afternoon peaks, night-time heat, **air** temperature |
+| Hot **areas** at ~100 m detail (90 m cells, 450 m neighbourhoods) | Which exact roof, road or car park is causing the heat (the SAM-Heat question) |
+
 ## Limitations
 
 - Landsat thermal data is acquired at about 100 m and delivered at 30 m; hotspots are at 90 m.
@@ -118,8 +127,8 @@ The site supports shareable links, e.g. `#view=hotspot&outlines=1&at=25.129,55.2
 - **JRC Global Surface Water** v1.4: Pekel, J.-F., Cottam, A., Gorelick, N., Belward, A. S.
   (2016), *Nature* 540, 418–422. EC JRC / Google; free to use with attribution.
 - **Basemaps**: World Imagery © Esri, Maxar, Earthstar Geographics and the GIS User
-  Community; light basemap © OpenStreetMap contributors © CARTO. Used as tiles with
-  attribution, under the providers' terms.
+  Community; Light Gray Canvas © Esri, HERE, Garmin, © OpenStreetMap contributors and the
+  GIS User Community. Used as tiles with attribution, under Esri's terms.
 - Libraries: Leaflet, proj4js, earthengine-api, rasterio, numpy, scipy, esda/libpysal,
   shapely, pyproj, matplotlib, Pillow.
 

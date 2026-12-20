@@ -31,7 +31,7 @@
   map.getPane("labels").style.pointerEvents = "none";
 
   const esriAttr = 'Imagery © <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics, GIS User Community';
-  const cartoAttr = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>';
+  const grayAttr = 'Basemap © <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, © OpenStreetMap contributors, GIS User Community';
   const basemaps = {
     imagery: [
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
@@ -40,10 +40,11 @@
         { maxZoom: 18, pane: "labels", opacity: 0.9 }),
     ],
     light: [
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png",
-        { maxZoom: 18, subdomains: "abcd", attribution: cartoAttr }),
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png",
-        { maxZoom: 18, subdomains: "abcd", pane: "labels" }),
+      // Esri Light Gray Canvas: no API key needed (CARTO now requires one).
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        { maxZoom: 18, maxNativeZoom: 16, attribution: grayAttr }),
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+        { maxZoom: 18, maxNativeZoom: 16, pane: "labels" }),
     ],
   };
   let basemap = "imagery";
@@ -147,7 +148,7 @@
         </fieldset>
         <fieldset><legend>Basemap</legend>
           <label><input type="radio" name="bm" value="imagery" checked> Satellite imagery (Esri)</label>
-          <label><input type="radio" name="bm" value="light"> Light streets (CARTO)</label>
+          <label><input type="radio" name="bm" value="light"> Light grey streets (Esri)</label>
           <label><input type="radio" name="bm" value="none"> None</label>
         </fieldset>
         <fieldset><legend>Layer opacity <span id="opv">80%</span></legend>
@@ -162,6 +163,10 @@
           Object.values(basemaps).flat().forEach((l) => map.removeLayer(l));
           basemap = t.value;
           if (basemaps[basemap]) basemaps[basemap].forEach((l) => l.addTo(map));
+          // White outline on dark imagery, dark outline on light backgrounds.
+          const dark = basemap === "imagery";
+          outlines.setStyle({ color: dark ? "#ffffff" : "#1d232b", weight: 2.2 });
+          outlineHalo.setStyle({ color: dark ? "#1d232b" : "#ffffff", weight: 4.5, opacity: dark ? 0.6 : 0.9 });
         }
         if (t.id === "outl") t.checked ? outlineGroup.addTo(map) : map.removeLayer(outlineGroup);
       });
@@ -335,6 +340,8 @@
   // ---------- 9. Shareable links: #view=hotspot&at=25.13,55.23&z=15 ---------
   const params = new URLSearchParams(location.hash.slice(1));
   setView(views[params.get("view")] ? params.get("view") : "swipe");
+  const bmRadio = document.querySelector(`input[name=bm][value="${params.get("bm")}"]`);
+  if (bmRadio) { bmRadio.checked = true; bmRadio.dispatchEvent(new Event("change", { bubbles: true })); }
   if (params.get("outlines") === "1") { document.getElementById("outl").checked = true; outlineGroup.addTo(map); }
   if (params.get("at")) {
     const [la, lo] = params.get("at").split(",").map(Number);
