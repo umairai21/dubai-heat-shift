@@ -11,50 +11,84 @@
 <body>
 <div class="app">
   <aside class="panel" id="panel">
-    <header>
+    <header class="head">
+      <p class="eyebrow">Landsat 8/9 · Summer mornings · Dubai</p>
       <h1>Dubai Heat Shift: 2019 vs 2025</h1>
       <p class="subtitle">Where summer surface hotspots emerged, persisted and faded</p>
     </header>
 
-    <p class="intro">
-      This map compares how hot Dubai's ground surface was on summer mornings
-      (June to September) in 2019 and in 2025, using Landsat 8 and 9 satellite
-      measurements. During the day, Dubai is usually cooler than the open desert
-      around it, but at night it stays warmer, and some districts heat up far more
-      than others. The map highlights <strong>hotspots</strong>: places significantly
-      hotter than the rest of the city, and how they changed. A satellite pixel of
-      30 to 100&nbsp;m cannot tell <em>which</em> surface (a roof, a car park, bare sand)
-      causes the heat. SAM-Heat aims to attribute hotspots to individual surfaces
-      using sharp imagery.
+    <p class="lede">
+      Satellite measurements of how hot Dubai's <strong>ground surface</strong> gets on
+      summer mornings, compared between 2019 and 2025. A statistical test (Gi*) marks
+      <strong>hotspots</strong>: neighbourhoods significantly hotter than the rest of the city.
     </p>
 
-    <section class="cards" id="cards" aria-label="Summary">
-      <!-- filled from layers/stats.json -->
+    <section class="block">
+      <h2>Key findings</h2>
+      <ul class="findings" id="findings"></ul>
     </section>
 
-    <section>
-      <h2>Hotspot change, share of land area</h2>
+    <section class="block">
+      <h2>At a glance</h2>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="block">
+      <h2>Hotspot change, share of land</h2>
       <div class="bars" id="bars" role="table" aria-label="Hotspot change classes"></div>
-      <p class="note" id="cold-note"></p>
+      <p class="note" id="bars-note"></p>
     </section>
 
-    <section>
-      <h2>Largest emerging hotspots</h2>
+    <section class="block">
+      <h2>Largest new hotspots</h2>
+      <p class="note top">Click to fly there. Size and warming are relative to the city.</p>
       <div class="jump" id="jump"></div>
     </section>
 
-    <details class="method">
+    <details class="more" id="howto">
+      <summary>How to read this map</summary>
+      <div class="more-body">
+        <ol class="steps">
+          <li><strong>Swipe</strong> the round handle to compare 2019 (left) with 2025 (right). Both sides use the same colour scale.</li>
+          <li>Open <strong>Map view → Hotspot change</strong> to see where hot neighbourhoods <span class="chip em">emerged</span>, <span class="chip pe">persisted</span> or <span class="chip di">faded</span>. Untick classes to filter them.</li>
+          <li><strong>Hover</strong> for a quick reading; <strong>click</strong> for the full numbers and a link you can share.</li>
+          <li>Check <strong>Vegetation change</strong>: if a new hotspot also lost greenery, that may explain it.</li>
+          <li>Switch to <strong>Imagery</strong> and lower the <strong>opacity</strong> to see what is on the ground there.</li>
+        </ol>
+        <p>Each hotspot is judged together with its 450&nbsp;m surroundings, so colours mark hot <em>areas</em>, not single buildings.</p>
+      </div>
+    </details>
+
+    <details class="more">
+      <summary>Why this matters</summary>
+      <div class="more-body">
+        <p>
+          During the day, Dubai is usually cooler than the open desert around it, but at
+          night it stays warmer, and some districts heat up far more than others. Knowing
+          where heat builds up helps target shade, greenery and cooler materials.
+        </p>
+        <p>
+          A satellite pixel of 30 to 100&nbsp;m cannot tell <em>which</em> surface (a roof,
+          a car park, bare sand) causes the heat. The SAM-Heat project aims to attribute
+          hotspots to individual surfaces using sharp imagery. This demo shows
+          <em>where</em> to look.
+        </p>
+      </div>
+    </details>
+
+    <details class="more">
       <summary>Method &amp; limits</summary>
-      <div id="method"></div>
+      <div class="more-body" id="method"></div>
     </details>
 
     <footer>
       <p>
         Landsat 8/9 Collection 2 data courtesy of the U.S. Geological Survey / NASA,
         processed in Google Earth Engine. Water mask: JRC Global Surface Water
-        (Pekel et al., 2016, EC JRC/Google). Imagery basemap © Esri, Maxar,
-        Earthstar Geographics and the GIS User Community; light grey basemap © Esri,
-        HERE, Garmin, © OpenStreetMap contributors and the GIS User Community.
+        (Pekel et al., 2016, EC JRC/Google). Place names © OpenStreetMap contributors
+        (Nominatim). Imagery basemap © Esri, Maxar, Earthstar Geographics and the GIS User
+        Community; light grey basemap © Esri, HERE, Garmin, © OpenStreetMap contributors
+        and the GIS User Community.
       </p>
       <p>
         Built by <a href="https://umairai21.github.io/">Umair Raizan</a> ·
@@ -67,10 +101,13 @@
     <div id="map" aria-label="Map of Dubai surface temperature"></div>
     <div class="swipe" id="swipe" hidden>
       <div class="swipe-line"></div>
-      <button class="swipe-handle" id="swipe-handle" aria-label="Drag to compare 2019 and 2025">⟨ ⟩</button>
+      <button class="swipe-handle" id="swipe-handle" aria-label="Drag, or use arrow keys, to compare 2019 and 2025">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="year-tag left">2019</div>
+      <div class="year-tag right">2025</div>
     </div>
-    <div class="year-tag left" id="tag-left" hidden>2019</div>
-    <div class="year-tag right" id="tag-right" hidden>2025</div>
+    <div class="hover-box" id="hover" aria-live="off"></div>
   </main>
 </div>
 

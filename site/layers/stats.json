@@ -69,7 +69,9 @@
    "mean_rel_change_c": 1.96,
    "mean_ndvi_change": 0.008,
    "mean_lst_2025_c": 54.7,
-   "rank": 1
+   "rank": 1,
+   "name": "Al Quoz Industrial Area 3",
+   "emirate": "Dubai"
   },
   {
    "label": 2,
@@ -80,7 +82,9 @@
    "mean_rel_change_c": 1.59,
    "mean_ndvi_change": 0.001,
    "mean_lst_2025_c": 54.5,
-   "rank": 2
+   "rank": 2,
+   "name": "Industrial Area",
+   "emirate": "Sharjah"
   },
   {
    "label": 11,
@@ -91,7 +95,9 @@
    "mean_rel_change_c": 1.83,
    "mean_ndvi_change": 0.011,
    "mean_lst_2025_c": 54.4,
-   "rank": 3
+   "rank": 3,
+   "name": "Dubai International Airport",
+   "emirate": "Dubai"
   },
   {
    "label": 23,
@@ -102,7 +108,9 @@
    "mean_rel_change_c": 1.83,
    "mean_ndvi_change": 0.014,
    "mean_lst_2025_c": 54.6,
-   "rank": 4
+   "rank": 4,
+   "name": "Umm Ramool",
+   "emirate": "Dubai"
   },
   {
    "label": 44,
@@ -113,7 +121,9 @@
    "mean_rel_change_c": 1.81,
    "mean_ndvi_change": 0.01,
    "mean_lst_2025_c": 54.4,
-   "rank": 5
+   "rank": 5,
+   "name": "Ras Al Khor Industrial Area",
+   "emirate": "Dubai"
   }
  ],
  "n_emerging_clusters": 113

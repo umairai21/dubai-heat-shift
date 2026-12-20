@@ -13,7 +13,6 @@ Step 4: turn the analysis into files a static website can show.
 Run:  .venv\\Scripts\\python.exe pipeline\\export_web.py
 """
 import json
-import shutil
 
 import numpy as np
 import rasterio
@@ -139,7 +138,11 @@ def main():
                        "title": "Change in vegetation (NDVI), 2019 → 2025"}
 
     # Hotspot change classes (90 m) -----------------------------------------
-    save_class_png(to_mercator(g["hot_change"].astype("float32"), t90, grid), OUT / "hotspot_change.png")
+    # One PNG per class, so the website can show/hide each class (filters).
+    cls_merc = to_mercator(g["hot_change"].astype("float32"), t90, grid)
+    for code, name in ((1, "emerging"), (2, "persistent"), (3, "dissipating")):
+        save_class_png(np.where(cls_merc == code, code, 0), OUT / f"hotspot_{name}.png")
+    (OUT / "hotspot_change.png").unlink(missing_ok=True)       # old combined file
     legend["hotspot"] = {"classes": [
         {"code": 1, "color": CLASS_COLORS[1], "label": "Emerging hotspot"},
         {"code": 2, "color": CLASS_COLORS[2], "label": "Persistent hotspot"},
@@ -208,7 +211,12 @@ def main():
     json.dump({"type": "FeatureCollection", "features": feats},
               open(OUT / "clusters.geojson", "w"), separators=(",", ":"))
 
-    shutil.copy(c.PROCESSED_DIR / "stats.json", OUT / "stats.json")
+    # Stats for the side panel, with place names added if place_names.py was run.
+    names_file = c.ROOT / "pipeline" / "place_names.json"
+    names = json.load(open(names_file, encoding="utf-8")) if names_file.exists() else {}
+    for cl in stats["top_emerging_clusters"]:
+        cl.update(names.get(f"{cl['lat']:.4f},{cl['lon']:.4f}", {}))
+    json.dump(stats, open(OUT / "stats.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
     total = 0
     for f in sorted(OUT.iterdir()):

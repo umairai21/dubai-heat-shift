@@ -26,8 +26,17 @@ static (HTML, CSS, JavaScript, PNG and JSON files), so it needs no login or serv
 | Share of land that is a hotspot | 40.5% | 37.0% |
 
 Hotspot change, 2019 to 2025, as a share of the 902 km² of land in the study box (90 m cells):
-**5.1% emerging, 32.0% persistent, 8.6% dissipating.** The largest emerging cluster is
-about 9.3 km² around Al Quoz (25.13 N, 55.23 E).
+**5.1% emerging, 32.0% persistent, 8.6% dissipating.**
+
+Largest emerging (new) hotspot clusters, warming relative to the city median:
+
+| # | Place | Area | Relative warming |
+|---|---|---|---|
+| 1 | Al Quoz Industrial Area 3, Dubai | 9.3 km² | +2.0 °C |
+| 2 | Industrial Area, **Sharjah** (the box's north-east corner) | 6.5 km² | +1.6 °C |
+| 3 | Dubai International Airport | 2.9 km² | +1.8 °C |
+| 4 | Umm Ramool, Dubai | 2.2 km² | +1.8 °C |
+| 5 | Ras Al Khor Industrial Area, Dubai | 1.9 km² | +1.8 °C |
 
 ## Method in plain words
 
@@ -61,7 +70,7 @@ about 9.3 km² around Al Quoz (25.13 N, 55.23 E).
 
 | ✅ Covers | ❌ Does not cover |
 |---|---|
-| Urban Dubai from the Jebel Ali edge to Deira (~36 × 34 km box), plus some desert edge | The rest of the emirate |
+| Urban Dubai from the Jebel Ali edge to Deira (~36 × 34 km box), plus some desert edge; the north-east corner crosses into Sharjah | The rest of the emirate |
 | Summer (1 June to 30 September) of 2019 and of 2025 | Other seasons or years (no trend between them) |
 | **Ground surface** temperature at about **10:45 am** | Afternoon peaks, night-time heat, **air** temperature |
 | Hot **areas** at ~100 m detail (90 m cells, 450 m neighbourhoods) | Which exact roof, road or car park is causing the heat (the SAM-Heat question) |
@@ -98,6 +107,7 @@ $env:EE_PROJECT = "your-cloud-project-id"         # or edit pipeline/config.py
 cd pipeline
 ..\.venv\Scripts\python.exe fetch.py        # Earth Engine -> data/raw/*.tif
 ..\.venv\Scripts\python.exe hotspots.py     # 90 m grid, Gi*, change classes -> data/processed/
+..\.venv\Scripts\python.exe place_names.py  # optional: names for the top clusters (cached)
 ..\.venv\Scripts\python.exe export_web.py   # PNG overlays, legend, read-out grid -> site/layers/
 ..\.venv\Scripts\python.exe checks.py       # sanity checks
 
@@ -112,12 +122,14 @@ All settings (area, dates, masks, cell size, window, threshold) are in
 |---|---|
 | `pipeline/fetch.py` | Earth Engine: masking, LST/NDVI, median composites, clear-scene counts, water mask, download |
 | `pipeline/hotspots.py` | 90 m aggregation, anomalies, Gi\* + esda validation, change classes, clusters, stats |
+| `pipeline/place_names.py` | Names the largest clusters via OpenStreetMap Nominatim; cached in `pipeline/place_names.json` |
 | `pipeline/export_web.py` | Web Mercator PNG overlays, legends, 90 m click read-out grid, cluster GeoJSON |
 | `pipeline/checks.py` | Coverage, plausibility, known hot/cool places, file size, credential scan |
 | `site/` | The static website (Leaflet); deployed by `.github/workflows/pages.yml` |
 
-The site supports shareable links, e.g. `#view=hotspot&outlines=1&at=25.129,55.232&z=14`
-(views: `swipe`, `lst0`, `lst1`, `dlst`, `hotspot`, `dndvi`).
+The site supports shareable links (the "Copy link" button in each pop-up makes one), e.g.
+`#view=hotspot&outlines=1&at=25.129,55.232&z=14`. Views: `swipe`, `lst0`, `lst1`, `dlst`,
+`hotspot`, `dndvi`; basemap: `bm=imagery|light|none`.
 
 ## Data sources and licences
 
@@ -126,6 +138,7 @@ The site supports shareable links, e.g. `#view=hotspot&outlines=1&at=25.129,55.2
   (non-commercial use).
 - **JRC Global Surface Water** v1.4: Pekel, J.-F., Cottam, A., Gorelick, N., Belward, A. S.
   (2016), *Nature* 540, 418–422. EC JRC / Google; free to use with attribution.
+- **Place names**: © OpenStreetMap contributors (ODbL), via the Nominatim reverse geocoder.
 - **Basemaps**: World Imagery © Esri, Maxar, Earthstar Geographics and the GIS User
   Community; Light Gray Canvas © Esri, HERE, Garmin, © OpenStreetMap contributors and the
   GIS User Community. Used as tiles with attribution, under Esri's terms.
