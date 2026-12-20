@@ -8,7 +8,10 @@
   const $ = (s) => document.querySelector(s);
 
   // ---------- 1. Load the precomputed files ----------------------------------
-  const get = (f) => fetch("layers/" + f).then((r) => {
+  // Bump DATA_VERSION whenever the files in layers/ are regenerated, so browsers
+  // never mix an old cached file with new ones.
+  const DATA_VERSION = 3;
+  const get = (f) => fetch(`layers/${f}?v=${DATA_VERSION}`).then((r) => {
     if (!r.ok) throw new Error(f + ": " + r.status);
     return f.endsWith(".bin") ? r.arrayBuffer() : r.json();
   });
@@ -63,7 +66,7 @@
   new Home({ position: "topleft" }).addTo(map);
 
   // ---------- 3. Overlays (PNG images stretched over the bounds) -------------
-  const img = (file, pane) => L.imageOverlay("layers/" + file, B, { pane, opacity: 0.8, interactive: false });
+  const img = (file, pane) => L.imageOverlay(`layers/${file}?v=${DATA_VERSION}`, B, { pane, opacity: 0.8, interactive: false });
   const CLASSES = [
     { code: 1, key: "emerging", label: "Emerging hotspot", short: "Emerging", color: "#e31a1c",
       text: `Became significantly hotter than its surroundings between ${Y0} and ${Y1}.` },

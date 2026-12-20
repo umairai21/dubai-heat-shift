@@ -6,7 +6,8 @@
   <title>Dubai Heat Shift: 2019 vs 2025</title>
   <meta name="description" content="Where Dubai's summer surface heat hotspots emerged, persisted and faded between 2019 and 2025, from Landsat 8/9 surface temperature.">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="style.css">
+  <!-- ?v= forces browsers to fetch the new file after each update: bump it when app.js/style.css change -->
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div class="app">
@@ -113,6 +114,6 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

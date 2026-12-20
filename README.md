@@ -115,6 +115,9 @@ cd ..\site
 ..\.venv\Scripts\python.exe -m http.server 8000   # open http://localhost:8000
 ```
 
+After changing the site, bump the `?v=` number in `site/index.html` (and `DATA_VERSION` in
+`site/app.js` if `site/layers/` changed) so visitors' browsers fetch the new files.
+
 All settings (area, dates, masks, cell size, window, threshold) are in
 [`pipeline/config.py`](pipeline/config.py).
 
