@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dubai Heat Shift: 2019 vs 2025</title>
+  <meta name="description" content="Where Dubai's summer surface heat hotspots emerged, persisted and faded between 2019 and 2025, from Landsat 8/9 surface temperature.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="panel" id="panel">
+    <header>
+      <h1>Dubai Heat Shift: 2019 vs 2025</h1>
+      <p class="subtitle">Where summer surface hotspots emerged, persisted and faded</p>
+    </header>
+
+    <p class="intro">
+      This map compares how hot Dubai's ground surface was on summer mornings
+      (June to September) in 2019 and in 2025, using Landsat 8 and 9 satellite
+      measurements. During the day, Dubai is usually cooler than the open desert
+      around it, but at night it stays warmer, and some districts heat up far more
+      than others. The map highlights <strong>hotspots</strong>: places significantly
+      hotter than the rest of the city, and how they changed. A satellite pixel of
+      30 to 100&nbsp;m cannot tell <em>which</em> surface (a roof, a car park, bare sand)
+      causes the heat. SAM-Heat aims to attribute hotspots to individual surfaces
+      using sharp imagery.
+    </p>
+
+    <section class="cards" id="cards" aria-label="Summary">
+      <!-- filled from layers/stats.json -->
+    </section>
+
+    <section>
+      <h2>Hotspot change, share of land area</h2>
+      <div class="bars" id="bars" role="table" aria-label="Hotspot change classes"></div>
+      <p class="note" id="cold-note"></p>
+    </section>
+
+    <section>
+      <h2>Largest emerging hotspots</h2>
+      <div class="jump" id="jump"></div>
+    </section>
+
+    <details class="method">
+      <summary>Method &amp; limits</summary>
+      <div id="method"></div>
+    </details>
+
+    <footer>
+      <p>
+        Landsat 8/9 Collection 2 data courtesy of the U.S. Geological Survey / NASA,
+        processed in Google Earth Engine. Water mask: JRC Global Surface Water
+        (Pekel et al., 2016, EC JRC/Google). Imagery basemap © Esri, Maxar,
+        Earthstar Geographics and the GIS User Community; light basemap ©
+        OpenStreetMap contributors © CARTO.
+      </p>
+      <p>
+        Built by <a href="https://umairai21.github.io/">Umair Raizan</a> ·
+        <a href="https://github.com/umairai21/dubai-heat-shift">Source code on GitHub</a>
+      </p>
+    </footer>
+  </aside>
+
+  <main class="map-wrap">
+    <div id="map" aria-label="Map of Dubai surface temperature"></div>
+    <div class="swipe" id="swipe" hidden>
+      <div class="swipe-line"></div>
+      <button class="swipe-handle" id="swipe-handle" aria-label="Drag to compare 2019 and 2025">⟨ ⟩</button>
+    </div>
+    <div class="year-tag left" id="tag-left" hidden>2019</div>
+    <div class="year-tag right" id="tag-right" hidden>2025</div>
+  </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

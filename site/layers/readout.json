@@ -1,0 +1,38 @@
+{
+ "width": 399,
+ "height": 378,
+ "transform": [
+  90.0,
+  0.0,
+  308085.0,
+  0.0,
+  -90.0,
+  2799645.0
+ ],
+ "proj4": "+proj=utm +zone=40 +datum=WGS84 +units=m +no_defs",
+ "fields": [
+  "lst0",
+  "lst1",
+  "drel",
+  "dndvi",
+  "z0",
+  "z1",
+  "cnt0",
+  "cnt1",
+  "clus",
+  "cls"
+ ],
+ "scales": [
+  100,
+  100,
+  100,
+  1000,
+  100,
+  100,
+  1,
+  1,
+  1,
+  1
+ ],
+ "nodata": -32768
+}

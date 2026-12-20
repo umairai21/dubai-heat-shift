@@ -1,0 +1,120 @@
+{
+ "years": [
+  2019,
+  2025
+ ],
+ "scenes": {
+  "2019": 16,
+  "2025": 32
+ },
+ "sensors": {
+  "2019": [
+   "LC08"
+  ],
+  "2025": [
+   "LC08",
+   "LC09"
+  ]
+ },
+ "clear_obs_per_cell_median": {
+  "2019": 8.0,
+  "2025": 15.0
+ },
+ "clear_obs_per_cell_min": {
+  "2019": 6.0,
+  "2025": 8.0
+ },
+ "lst_mean_c": {
+  "2019": 52.44,
+  "2025": 52.48
+ },
+ "lst_median_c": {
+  "2019": 53.1,
+  "2025": 52.73
+ },
+ "raw_change_median_c": 0.29,
+ "land_cells": 111362,
+ "land_area_km2": 902.0,
+ "cell_m": 90,
+ "window_cells": 5,
+ "z_threshold": 1.96,
+ "hot_pct": {
+  "emerging": 5.05,
+  "persistent": 31.96,
+  "dissipating": 8.58
+ },
+ "cold_pct": {
+  "emerging": 5.78,
+  "persistent": 24.44,
+  "dissipating": 5.57
+ },
+ "hot_pct_by_year": {
+  "2019": 40.54,
+  "2025": 37.0
+ },
+ "gi_validation_max_abs_diff": 1.7763568394002505e-15,
+ "sensitivity_l8_only": {
+  "scenes_l8_only": 16,
+  "cell_agreement_pct": 93.59,
+  "hotspot_jaccard": 0.84,
+  "lst_corr": 0.9753
+ },
+ "top_emerging_clusters": [
+  {
+   "label": 74,
+   "cells": 1146,
+   "area_km2": 9.283,
+   "lat": 25.12927,
+   "lon": 55.2316,
+   "mean_rel_change_c": 1.96,
+   "mean_ndvi_change": 0.008,
+   "mean_lst_2025_c": 54.7,
+   "rank": 1
+  },
+  {
+   "label": 2,
+   "cells": 808,
+   "area_km2": 6.545,
+   "lat": 25.29223,
+   "lon": 55.41514,
+   "mean_rel_change_c": 1.59,
+   "mean_ndvi_change": 0.001,
+   "mean_lst_2025_c": 54.5,
+   "rank": 2
+  },
+  {
+   "label": 11,
+   "cells": 352,
+   "area_km2": 2.851,
+   "lat": 25.26387,
+   "lon": 55.3476,
+   "mean_rel_change_c": 1.83,
+   "mean_ndvi_change": 0.011,
+   "mean_lst_2025_c": 54.4,
+   "rank": 3
+  },
+  {
+   "label": 23,
+   "cells": 277,
+   "area_km2": 2.244,
+   "lat": 25.23323,
+   "lon": 55.36946,
+   "mean_rel_change_c": 1.83,
+   "mean_ndvi_change": 0.014,
+   "mean_lst_2025_c": 54.6,
+   "rank": 4
+  },
+  {
+   "label": 44,
+   "cells": 230,
+   "area_km2": 1.863,
+   "lat": 25.18364,
+   "lon": 55.36744,
+   "mean_rel_change_c": 1.81,
+   "mean_ndvi_change": 0.01,
+   "mean_lst_2025_c": 54.4,
+   "rank": 5
+  }
+ ],
+ "n_emerging_clusters": 113
+}

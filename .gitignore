@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Large / intermediate data (re-created by the pipeline)
+data/raw/
+data/processed/
+
+# Credentials: never commit these
+.env
+*.json.key
+credentials*
+**/earthengine/credentials
+service-account*.json
+.config/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,10 @@
+earthengine-api
+rasterio
+numpy
+scipy
+geopandas
+shapely
+esda
+libpysal
+matplotlib
+pillow
